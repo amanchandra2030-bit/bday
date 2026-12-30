@@ -1,0 +1,878 @@
+/* ============================================================
+   💌 CARD.CSS — Handmade 3D Flipping Birthday Card
+   ============================================================ */
+
+/* ─── CARD SCREEN CONTAINER ──────────────────────────────── */
+.card-screen-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 20px;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 30%, #FFFDF9 0%, #F5ECE0 100%);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ─── ENVELOPE STAGE (Closed State Before Opening) ───────── */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 480px;
+  cursor: pointer;
+  animation: floatEnvelope 3s ease-in-out infinite alternate;
+  box-sizing: border-box;
+}
+
+@keyframes floatEnvelope {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+.envelope-box {
+  width: min(84vw, 340px);
+  height: 220px;
+  background: var(--c-cream);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel-lg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.envelope-box:hover {
+  transform: scale(1.02);
+  box-shadow: 8px 8px 0 var(--c-plum);
+}
+
+/* Envelope Flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: #F9E7D2;
+  border-bottom: var(--border-pixel);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+.envelope-box.opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Wax Seal Button */
+.envelope-seal {
+  position: absolute;
+  top: 96px;
+  width: 48px;
+  height: 48px;
+  background: var(--c-accent);
+  border: 3px solid var(--c-plum);
+  border-radius: 50%;
+  box-shadow: var(--shadow-pixel-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-white);
+  z-index: 4;
+  transition: transform 0.3s ease;
+}
+
+.envelope-box:hover .envelope-seal {
+  transform: scale(1.1) rotate(6deg);
+}
+
+/* Address Label on Front */
+.envelope-address-card {
+  margin-top: 50px;
+  background: var(--c-white);
+  border: 2px dashed var(--c-plum);
+  padding: 10px 16px;
+  text-align: center;
+  z-index: 2;
+  box-shadow: 2px 2px 0 rgba(59, 42, 56, 0.1);
+}
+
+.envelope-for-tag {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--c-dusty-rose);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.envelope-name-text {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--c-plum);
+}
+
+.envelope-stamp-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--c-soft-pink);
+  border: 2px solid var(--c-plum);
+  padding: 4px 6px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--c-plum);
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+/* Tap Hint */
+.envelope-tap-hint {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--c-plum);
+  background: var(--c-butter);
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel-sm);
+  padding: 8px 14px;
+}
+
+/* ─── 3D BOOK VIEW (Spread / Single Page) ────────────────── */
+.book-stage {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 960px;
+  position: relative;
+  perspective: 2000px;
+}
+
+.book-stage.active {
+  display: flex;
+  animation: bookUnfold 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes bookUnfold {
+  0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Book Frame & Spread */
+.book-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: min(68vh, 560px);
+  min-height: 440px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.book-spread {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: var(--c-bg-card);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel-lg);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Book Center Spine / Fold Shadow */
+.book-spine-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 32px;
+  margin-left: -16px;
+  background: linear-gradient(
+    to right,
+    rgba(59, 42, 56, 0.14) 0%,
+    rgba(59, 42, 56, 0.03) 30%,
+    rgba(59, 42, 56, 0.22) 50%,
+    rgba(59, 42, 56, 0.03) 70%,
+    rgba(59, 42, 56, 0.14) 100%
+  );
+  z-index: 10;
+  pointer-events: none;
+  border-left: 1px dashed rgba(59, 42, 56, 0.15);
+  border-right: 1px dashed rgba(59, 42, 56, 0.15);
+}
+
+/* Left & Right Book Pages */
+.book-page-half {
+  flex: 1 1 50%;
+  width: 50%;
+  height: 100%;
+  padding: 24px 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  background-color: var(--c-bg-card);
+  overflow-y: auto;
+  overflow-x: hidden;
+  touch-action: pan-y;
+}
+
+.book-page-half.left-page {
+  border-right: 1px solid rgba(59, 42, 56, 0.15);
+  box-shadow: inset -10px 0 15px -8px rgba(59, 42, 56, 0.08);
+}
+
+.book-page-half.right-page {
+  border-left: 1px solid rgba(59, 42, 56, 0.15);
+  box-shadow: inset 10px 0 15px -8px rgba(59, 42, 56, 0.08);
+}
+
+/* Clickable Flip Targets for Desktop */
+.page-flip-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  z-index: 15;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.page-flip-zone.zone-left {
+  left: 0;
+  background: linear-gradient(to right, rgba(222, 137, 155, 0.15), transparent);
+}
+
+.page-flip-zone.zone-right {
+  right: 0;
+  background: linear-gradient(to left, rgba(222, 137, 155, 0.15), transparent);
+}
+
+.page-flip-zone:hover {
+  opacity: 1;
+}
+
+.flip-arrow-badge {
+  background: var(--c-butter);
+  border: var(--border-pixel-sm);
+  padding: 6px;
+  box-shadow: var(--shadow-pixel-sm);
+  display: inline-flex;
+}
+
+/* ─── PAGE CORNER DOODLES & WATERMARK ─────────────────────── */
+.page-corner-doodle {
+  position: absolute;
+  font-size: 14px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.doodle-tl { top: 10px; left: 12px; }
+.doodle-tr { top: 10px; right: 12px; }
+.doodle-br { bottom: 10px; right: 12px; }
+.doodle-bl { bottom: 10px; left: 12px; }
+
+/* ─── PAGE HEADERS & FOOTERS ─────────────────────────────── */
+.card-page-header {
+  margin-bottom: 12px;
+  flex: 0 0 auto;
+}
+
+.card-page-tag {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--c-plum);
+  background: var(--c-butter);
+  border: 1px solid var(--c-plum);
+  padding: 2px 6px;
+  margin-bottom: 6px;
+}
+
+.card-page-title {
+  font-size: clamp(12px, 1.8vw, 15px);
+  color: var(--c-plum);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.card-page-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--c-plum);
+}
+
+.card-page-text {
+  font-size: 14.5px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.card-page-footer {
+  flex: 0 0 auto;
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  color: var(--c-dusty-rose);
+  border-top: 1px dashed rgba(59, 42, 56, 0.15);
+  padding-top: 6px;
+}
+
+/* ─── INDIVIDUAL PAGE SPECIAL STYLES ─────────────────────── */
+
+/* 1. FRONT COVER */
+.cover-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  background: var(--c-cream);
+  border: 3px double var(--c-plum);
+  padding: 20px 16px;
+  box-sizing: border-box;
+}
+
+.cover-cake-art {
+  margin: 12px 0 16px;
+}
+
+.cover-hint-tag {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--c-plum);
+  background: var(--c-butter);
+  border: var(--border-pixel-sm);
+  box-shadow: var(--shadow-pixel-sm);
+  padding: 6px 12px;
+  margin-top: 16px;
+  animation: pulseHint 1.6s infinite alternate;
+}
+
+@keyframes pulseHint {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.04); }
+}
+
+/* 2. PHOTO POLAROID & TAPED PICTURES */
+.polaroid-box {
+  background: var(--c-white);
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel);
+  padding: 8px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 6px auto;
+  width: 90%;
+  max-width: 280px;
+  position: relative;
+}
+
+.washi-tape-strip {
+  position: absolute;
+  top: -8px;
+  left: 20%;
+  width: 60px;
+  height: 16px;
+  background: rgba(247, 202, 208, 0.85);
+  border: 1px dashed var(--c-plum);
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+.polaroid-caption {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-plum);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* 3. REASONS LIST */
+.reasons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1 1 auto;
+  justify-content: space-evenly;
+}
+
+.reason-item {
+  font-size: clamp(10.5px, 1.15vw, 12px);
+  line-height: 1.35;
+  background: rgba(255, 241, 224, 0.65);
+  border-left: 3px solid var(--c-soft-pink);
+  padding: 2.5px 6px;
+}
+
+/* 4. MEMORIES COLLAGE */
+.memories-collage-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 100%;
+}
+
+.collage-polaroid {
+  background: var(--c-white);
+  border: 2px solid var(--c-plum);
+  box-shadow: var(--shadow-pixel-sm);
+  padding: 4px 4px 6px;
+  width: 90%;
+  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.collage-polaroid.tilt-left { transform: rotate(-1.5deg); }
+.collage-polaroid.tilt-right { transform: rotate(1.5deg); }
+
+.collage-caption {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+/* 5. SCRATCH CARD SURPRISE */
+.scratch-card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.scratch-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  height: 170px;
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel);
+  overflow: hidden;
+  background: var(--c-butter);
+}
+
+.scratch-hidden-coupon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  background: repeating-linear-gradient(
+    45deg,
+    #FFFDF5,
+    #FFFDF5 10px,
+    #FFF6E0 10px,
+    #FFF6E0 20px
+  );
+}
+
+.coupon-badge-top {
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  color: var(--c-accent);
+  letter-spacing: 1px;
+}
+
+.coupon-main-title {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--c-plum);
+}
+
+.coupon-details-text {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--c-plum);
+}
+
+.coupon-code-chip {
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  background: var(--c-cream);
+  border: 1px solid var(--c-plum);
+  padding: 2px 6px;
+}
+
+.scratch-foil-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.scratch-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 6. GATED LOCK PAGE (If locked by config) */
+.locked-page-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.lock-badge-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--c-accent);
+}
+
+.locked-page-title {
+  font-size: 13px;
+  color: var(--c-plum);
+}
+
+.locked-page-text {
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+/* 7. HEARTFELT LETTER (Drop cap & signature) */
+.letter-text-flow {
+  font-size: clamp(11.5px, 1.2vw, 13px);
+  line-height: 1.45;
+  color: var(--c-plum);
+  white-space: pre-line;
+}
+
+.letter-dropcap {
+  float: left;
+  font-family: var(--font-pixel);
+  font-size: 28px;
+  line-height: 1;
+  padding-right: 8px;
+  padding-top: 4px;
+  color: var(--c-dusty-rose);
+}
+
+/* 8. MULTIMEDIA PLAYER PAGE */
+.media-player-box {
+  background: var(--c-cream);
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 90%;
+  max-width: 290px;
+  margin: 8px auto;
+}
+
+.audio-waveform-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+}
+
+.waveform-bar {
+  width: 4px;
+  background: var(--c-dusty-rose);
+  border: 1px solid var(--c-plum);
+  height: 12px;
+  animation: waveBar 1.2s infinite ease-in-out alternate;
+}
+
+.waveform-bar:nth-child(2) { animation-delay: 0.2s; height: 22px; }
+.waveform-bar:nth-child(3) { animation-delay: 0.4s; height: 16px; }
+.waveform-bar:nth-child(4) { animation-delay: 0.1s; height: 26px; }
+.waveform-bar:nth-child(5) { animation-delay: 0.5s; height: 14px; }
+.waveform-bar:nth-child(6) { animation-delay: 0.3s; height: 20px; }
+
+@keyframes waveBar {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1.1); }
+}
+
+/* 9. BACK COVER */
+.back-cover-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  background: var(--c-cream);
+  border: 3px double var(--c-plum);
+  padding: 24px 16px;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+/* ─── BOTTOM CONTROLS & PAGINATION ──────────────────────── */
+.card-bottom-controls {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--c-bg-card);
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel);
+  box-sizing: border-box;
+}
+
+.btn-card-nav {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+}
+
+.card-page-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-page-counter {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--c-plum);
+}
+
+.card-dots-row {
+  display: flex;
+  gap: 5px;
+}
+
+.card-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--c-cream);
+  border: 1.5px solid var(--c-plum);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.card-dot.active {
+  background: var(--c-accent);
+  transform: scale(1.3);
+}
+
+/* ─── RESUME PROMPT BANNER ───────────────────────────────── */
+.card-resume-toast {
+  position: absolute;
+  top: 14px;
+  background: var(--c-butter);
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 50;
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  animation: slideDownToast 0.3s ease-out;
+}
+
+@keyframes slideDownToast {
+  0% { transform: translateY(-40px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ─── HOME TILE "NEW!" BADGE ─────────────────────────────── */
+.new-stamp {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  padding: 2px 6px;
+  border: 2px solid var(--c-accent);
+  color: var(--c-accent);
+  background: var(--c-butter);
+  transform: rotate(6deg);
+  display: inline-block;
+  animation: pulseNew 1.2s infinite alternate;
+}
+
+@keyframes pulseNew {
+  0% { transform: rotate(6deg) scale(0.95); }
+  100% { transform: rotate(6deg) scale(1.1); }
+}
+
+.art-envelope {
+  background: #FFE8DF;
+  color: var(--c-plum);
+}
+
+/* ─── MOBILE VIEW (390px Viewport Single Page Mode) ───────── */
+@media (max-width: 820px) {
+  .book-spread {
+    flex-direction: column;
+  }
+
+  .book-spine-crease {
+    display: none;
+  }
+
+  .book-page-half {
+    width: 100%;
+    flex: 1 1 100%;
+    padding: 16px 14px;
+  }
+
+  /* In mobile, we show only one active page of the spread at a time */
+  .book-spread-desktop {
+    display: none;
+  }
+
+  .book-spread-mobile {
+    display: flex;
+    width: min(94vw, 360px);
+    height: min(65vh, 480px);
+  }
+
+  .book-page-half.left-page,
+  .book-page-half.right-page {
+    border: none;
+    box-shadow: none;
+  }
+
+  .card-page-title {
+    font-size: 11px;
+  }
+
+  .card-page-text {
+    font-size: 13.5px;
+  }
+
+  .card-bottom-controls {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .btn-card-nav {
+    min-width: 44px;
+    height: 40px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .card-dots-row {
+    display: none; /* Hide dots on narrow phones to save space */
+  }
+
+  .polaroid-box {
+    max-width: 240px;
+    padding: 6px 6px 8px;
+  }
+
+  .scratch-canvas-wrapper {
+    height: 150px;
+  }
+
+  .envelope-box {
+    width: min(84vw, 290px);
+    height: 190px;
+  }
+
+  .envelope-flap {
+    height: 92px;
+  }
+
+  .envelope-seal {
+    top: 68px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .envelope-address-card {
+    margin-top: 34px;
+    padding: 6px 10px;
+  }
+
+  .envelope-for-tag {
+    font-size: 7px;
+  }
+
+  .envelope-name-text {
+    font-size: 11px;
+  }
+
+  .envelope-stamp-badge {
+    top: 8px;
+    right: 8px;
+    font-size: 7px;
+    padding: 2px 4px;
+  }
+}

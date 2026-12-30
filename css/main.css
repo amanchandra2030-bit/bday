@@ -1,0 +1,669 @@
+/* ============================================================
+   🎨 MAIN.CSS — Handmade Pixel Art Design System
+   ============================================================
+   Palette: Cream, Soft Pink, Dusty Rose, Sage, Butter Yellow,
+   Deep Plum, and Terracotta Accent.
+   Chunky 3-4px pixel borders, hard offset shadows, zero blur/neon.
+   ============================================================ */
+
+/* ─── Google Fonts ───────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;600;700&display=swap');
+
+/* ─── CSS Variables (Limited 6-8 Color Palette) ──────────── */
+:root {
+  --night: #FFD6E2;
+  --panel: #FFB6C9;
+  --paper: #FFF6E9;
+  --candle: #FFC857;
+  --raspberry: #F2668B;
+  --pistachio: #8FD1A8;
+  --ink: #6D2944;
+  --font-pixelify: 'Pixelify Sans', 'Press Start 2P', monospace;
+  --font-nunito: 'Nunito', 'Quicksand', sans-serif;
+
+  --c-bg: #FBF4EC;         /* Warm linen / cozy canvas */
+  --c-bg-card: #FFFBF5;    /* Crisp warm cream surface */
+  --c-cream: #FFF1E0;      /* Warm buttermilk */
+  --c-soft-pink: #F7CAD0;  /* Soft strawberry blush */
+  --c-dusty-rose: #DE899B; /* Warm dusty rose */
+  --c-sage: #99B898;       /* Soothing sage green */
+  --c-butter: #FCE38A;     /* Butter yellow */
+  --c-plum: #3B2A38;       /* Deep cozy plum (text, borders, shadows) */
+  --c-accent: #E07A5F;     /* Terracotta warm coral */
+  --c-white: #FFFFFF;
+
+  /* Compatibility with config hooks */
+  --color-primary: var(--c-soft-pink);
+  --color-secondary: var(--c-dusty-rose);
+  --color-accent1: var(--c-sage);
+  --color-accent2: var(--c-butter);
+  --color-accent3: var(--c-sage);
+  --color-accent4: var(--c-butter);
+  --color-bg: var(--c-bg);
+  --color-bgLight: var(--c-bg-card);
+  --color-text: var(--c-plum);
+  --color-textDark: var(--c-plum);
+
+  /* Chunky pixel design tokens */
+  --border-pixel: 3px solid var(--c-plum);
+  --border-pixel-sm: 2px solid var(--c-plum);
+  --border-pixel-thick: 4px solid var(--c-plum);
+  --shadow-pixel: 4px 4px 0 var(--c-plum);
+  --shadow-pixel-sm: 2px 2px 0 var(--c-plum);
+  --shadow-pixel-lg: 6px 6px 0 var(--c-plum);
+  --shadow-pixel-pressed: 1px 1px 0 var(--c-plum);
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --topbar-height: 54px;
+}
+
+/* ─── RESET & DEFAULTS ──────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--c-bg);
+  color: var(--c-plum);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Input fields allow text selection */
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ─── MAIN APP SHELL (Flexbox 100dvh, No Horizontal Scroll) */
+#app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  background: var(--c-bg);
+}
+
+/* ─── PERSISTENT TOP BAR (In Normal Flow, Everywhere) ────── */
+.app-topbar {
+  flex: 0 0 var(--topbar-height);
+  height: var(--topbar-height);
+  width: 100%;
+  max-width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  padding-top: env(safe-area-inset-top, 0);
+  background: var(--c-cream);
+  border-bottom: var(--border-pixel);
+  box-shadow: 0 3px 0 rgba(59, 42, 56, 0.08);
+  z-index: 1000;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.topbar-center {
+  flex: 1 1 auto;
+  text-align: center;
+  overflow: hidden;
+  padding: 0 8px;
+  min-width: 0;
+}
+
+.topbar-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(10px, 1.8vw, 13px);
+  color: var(--c-plum);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  height: 38px;
+  padding: 0 10px;
+  background: var(--c-bg-card);
+  color: var(--c-plum);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  border: var(--border-pixel);
+  border-radius: 0;
+  box-shadow: var(--shadow-pixel-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  box-sizing: border-box;
+}
+
+.topbar-btn:hover {
+  background: var(--c-butter);
+}
+
+.topbar-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.topbar-btn:focus-visible {
+  outline: 2px dashed var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* ─── SCOPED NIGHT BIRTHDAY TOPBAR (Home & Cake Studio Only) ── */
+#app-shell.night-theme-active .app-topbar {
+  background-color: #FFF6E9;
+  background-image: url('../assets/strip-paper-bg.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  border-bottom: none;
+  box-shadow: 0 3px 0 rgba(74, 20, 45, 0.22);
+}
+
+#app-shell.night-theme-active .topbar-title {
+  font-family: var(--font-pixelify);
+  font-size: clamp(18px, 2.4vw, 22px);
+  color: #4A142D;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+#app-shell.night-theme-active .topbar-btn {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--font-pixelify);
+  font-size: 14px;
+  border: 3px solid #7A324D;
+  box-shadow: 3px 3px 0 #7A324D;
+}
+
+#app-shell.night-theme-active .topbar-btn:hover {
+  background: var(--candle);
+  color: var(--ink);
+}
+
+#app-shell.night-theme-active .topbar-btn:focus-visible {
+  outline: 3px solid var(--candle);
+  outline-offset: 2px;
+}
+
+/* Quiet Reset All button on Home */
+#app-shell.night-theme-active #topbar-reset-all-btn {
+  background: rgba(255, 246, 233, 0.45);
+  color: #4A142D;
+  border: 2px solid rgba(74, 20, 45, 0.35);
+  box-shadow: none;
+  font-size: 13px;
+}
+
+#app-shell.night-theme-active #topbar-reset-all-btn:hover {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: #7A324D;
+}
+
+/* ─── SILLY CATS SIDE GUTTER (Only on Home & Cake Studio) ── */
+.silly-cats-gutter {
+  display: none;
+  position: fixed;
+  inset: var(--topbar-height) 0 0 0;
+  pointer-events: none;
+  z-index: 6;
+  overflow: hidden;
+}
+
+#app-shell.night-theme-active .silly-cats-gutter {
+  display: block;
+}
+
+#app-shell.night-theme-active .screen.active {
+  position: relative;
+  z-index: 5;
+}
+
+#app-shell.night-theme-active .home-container,
+#app-shell.night-theme-active .game2-container {
+  position: relative;
+  z-index: 8;
+}
+
+.silly-cats-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.silly-cats-left  { left: 0; }
+.silly-cats-right { right: 0; }
+
+.silly-cat {
+  position: absolute;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 6px rgba(74, 20, 45, 0.24));
+  animation: sillyCatBob 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes sillyCatBob {
+  0%   { transform: translateY(0px) rotate(var(--rot, -6deg)); }
+  100% { transform: translateY(-5px) rotate(calc(var(--rot, -6deg) + 5deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-topbar {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .topbar-left,
+  .topbar-right {
+    gap: 6px;
+  }
+  .topbar-btn {
+    min-width: 38px;
+    height: 36px;
+    padding: 0 6px;
+  }
+  .topbar-btn-text {
+    display: none;
+  }
+  .topbar-title {
+    font-size: 10px;
+  }
+}
+
+/* ─── SCREEN CONTAINER ──────────────────────────────────── */
+.screen {
+  display: none;
+  flex: 1 1 auto;
+  height: calc(100dvh - var(--topbar-height));
+  max-height: calc(100dvh - var(--topbar-height));
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  animation: pixelFadeIn 0.25s ease-out;
+}
+
+@keyframes pixelFadeIn {
+  from { opacity: 0; transform: scale(0.99); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ─── TYPOGRAPHY ────────────────────────────────────────── */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-pixel);
+  font-weight: normal;
+  color: var(--c-plum);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--c-plum);
+}
+
+/* ─── CHUNKY PIXEL BUTTONS (Standard Across Whole App) ──── */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  background: var(--c-soft-pink);
+  color: var(--c-plum);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  text-decoration: none;
+  border: var(--border-pixel);
+  border-radius: 0;
+  box-shadow: var(--shadow-pixel);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
+}
+
+.pixel-btn:hover {
+  background: var(--c-butter);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--c-plum);
+}
+
+.pixel-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--c-plum);
+}
+
+.pixel-btn.secondary {
+  background: var(--c-sage);
+}
+
+.pixel-btn.accent {
+  background: var(--c-butter);
+}
+
+.pixel-btn.danger {
+  background: var(--c-dusty-rose);
+}
+
+.pixel-btn.small {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 9px;
+  box-shadow: var(--shadow-pixel-sm);
+}
+
+.pixel-btn.small:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: var(--shadow-pixel-sm) !important;
+}
+
+.pixel-btn:focus-visible {
+  outline: 2px dashed var(--c-plum);
+  outline-offset: 3px;
+}
+
+/* ─── PIXEL ICONS HELPER ────────────────────────────────── */
+.pixel-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.pixel-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── LABELED IMAGE / PHOTO PLACEHOLDERS ────────────────── */
+.pixel-placeholder {
+  border: var(--border-pixel);
+  background: var(--c-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  box-shadow: var(--shadow-pixel-sm);
+}
+
+.placeholder-border-inner {
+  border: 2px dashed var(--c-plum);
+  width: 100%;
+  height: 100%;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.placeholder-tag {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--c-plum);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ─── IN-THEME PIXEL MODAL / CONFIRM DIALOG ─────────────── */
+.pixel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(59, 42, 56, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 2000;
+  animation: modalFade 0.15s ease-out;
+}
+
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pixel-modal-box {
+  background: var(--c-bg-card);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel-lg);
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  animation: modalPop 0.15s ease-out;
+}
+
+@keyframes modalPop {
+  from { transform: scale(0.95); }
+  to { transform: scale(1); }
+}
+
+.pixel-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--c-cream);
+  border-bottom: var(--border-pixel);
+}
+
+.pixel-modal-header h3 {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pixel-modal-close-icon {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pixel-modal-close-icon:hover {
+  transform: scale(1.15);
+}
+
+.pixel-modal-body {
+  padding: 20px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--c-plum);
+  line-height: 1.6;
+}
+
+.pixel-modal-message {
+  padding: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.pixel-modal-actions,
+.pixel-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--c-cream);
+  border-top: var(--border-pixel);
+}
+
+.pixel-modal-actions .btn-modal-cancel {
+  background: var(--c-bg-card);
+}
+
+.pixel-modal-actions .btn-modal-confirm {
+  background: var(--c-dusty-rose);
+  color: var(--c-white);
+}
+
+/* ─── RETRO CONFETTI PIECES ─────────────────────────────── */
+.pixel-confetti-piece {
+  position: absolute;
+  top: -20px;
+  border: 1px solid var(--c-plum);
+  pointer-events: none;
+  z-index: 1500;
+  animation: confettiFall linear infinite;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+/* ─── RETRO CUSTOM SCROLLBARS ───────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--c-cream);
+  border-left: 2px solid var(--c-plum);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--c-dusty-rose);
+  border: 2px solid var(--c-plum);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-soft-pink);
+}
+
+/* ─── FINALE SCREEN STYLES ──────────────────────────────── */
+.finale-wrapper {
+  max-width: 680px;
+  margin: 20px auto;
+  padding: 16px;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.finale-card {
+  background: var(--c-bg-card);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.finale-badge {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  background: var(--c-butter);
+  border: var(--border-pixel-sm);
+  padding: 4px 10px;
+  box-shadow: 2px 2px 0 var(--c-plum);
+}
+
+.finale-title {
+  font-size: clamp(14px, 2.5vw, 18px);
+  color: var(--c-plum);
+}
+
+.finale-photo-box {
+  width: 100%;
+  max-width: 340px;
+}
+
+.finale-letter-scroll {
+  width: 100%;
+  max-height: 280px;
+  overflow-y: auto;
+  background: #FFFDF8;
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel-sm);
+  padding: 18px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.finale-letter-text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--c-plum);
+  white-space: pre-line;
+}

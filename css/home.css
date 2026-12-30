@@ -1,0 +1,565 @@
+/* ============================================================
+   🏠 HOME.CSS — Night Birthday Pixel Art Home Screen
+   ============================================================ */
+
+#screen-home {
+  background-color: #FFF6E9;
+  background-image: url('../assets/bg-gingham.jpg');
+  background-repeat: repeat;
+  background-size: 360px auto;
+  color: var(--paper);
+}
+
+.home-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 20px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+/* ─── HERO SECTION (Torn Craft Paper Background + Uploaded Cake & Happy Birthday) ── */
+.home-hero-card {
+  background-color: transparent;
+  background-image: url('../assets/hero-paper-bg.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  border: none;
+  padding: 56px 48px 54px;
+  position: relative;
+}
+
+.hero-flower {
+  position: absolute;
+  top: 63%;
+  width: clamp(110px, 16vw, 175px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 5px 8px rgba(74, 20, 45, 0.22));
+}
+
+.hero-flower-left {
+  left: 28px;
+  transform: translateY(-50%) rotate(-8deg);
+}
+
+.hero-flower-right {
+  right: 28px;
+  transform: translateY(-50%) rotate(8deg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+/* ─── UPLOADED CAKE & HAPPY BIRTHDAY IMAGES ─────────────── */
+.hero-cake-art {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px 0;
+}
+
+.hero-cake-img {
+  width: min(215px, 50vw);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(74, 20, 45, 0.28));
+}
+
+.hero-heading-img-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+.hero-bday-img {
+  width: min(360px, 78vw);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(74, 20, 45, 0.26));
+}
+
+.cake-illustration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transform: scale(1.42);
+  transform-origin: center center;
+}
+
+.candle {
+  width: 7px;
+  height: 20px;
+  background: var(--paper);
+  border: 2px solid #4A142D;
+  position: absolute;
+  top: -22px;
+}
+
+.candle.c1 {
+  left: calc(50% - 16px);
+}
+
+.candle.c2 {
+  left: calc(50% + 9px);
+}
+
+.flame {
+  position: absolute;
+  top: -11px;
+  left: -1px;
+  width: 7px;
+  height: 10px;
+  background: var(--candle);
+  border: 1px solid var(--raspberry);
+  border-radius: 50% 50% 20% 20%;
+  box-shadow: 0 0 14px 4px rgba(255, 200, 87, 0.55);
+  animation: candleFlicker 0.28s infinite alternate;
+}
+
+@keyframes candleFlicker {
+  0% {
+    transform: scale(0.92) skewX(-2deg);
+    background: var(--candle);
+  }
+
+  100% {
+    transform: scale(1.12) skewX(2deg);
+    background: #FFD97D;
+  }
+}
+
+.cake-tier {
+  border: 3px solid #4A142D;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tier-top {
+  width: 88px;
+  height: 36px;
+  background: var(--raspberry);
+  z-index: 2;
+}
+
+.tier-frosting {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: var(--paper);
+  border-bottom: 2px solid #4A142D;
+}
+
+.tier-base {
+  width: 122px;
+  height: 46px;
+  background: var(--candle);
+  z-index: 1;
+  margin-top: -3px;
+}
+
+.cake-number {
+  font-family: var(--font-nunito);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  color: var(--night);
+}
+
+.cake-plate {
+  width: 146px;
+  height: 10px;
+  background: var(--paper);
+  border: 2px solid #4A142D;
+  margin-top: -2px;
+}
+
+/* ─── HERO TEXT ─────────────────────────────────────────── */
+.hero-text-block {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.hero-heading {
+  font-family: var(--font-pixelify);
+  font-size: clamp(28px, 4.5vw, 40px);
+  font-weight: 700;
+  color: var(--paper);
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.hero-actions {
+  margin-top: 4px;
+}
+
+/* Primary CTA Button (--candle, thick border + hard offset shadow) */
+#screen-home #btn-start {
+  min-height: 46px;
+  padding: 10px 24px;
+  background: var(--candle);
+  color: #6D2944;
+  font-family: var(--font-pixelify);
+  font-size: 18px;
+  font-weight: 700;
+  border: 3px solid #7A324D;
+  box-shadow: 4px 4px 0 #7A324D;
+}
+
+#screen-home #btn-start:hover {
+  background: #FFD470;
+}
+
+#screen-home #btn-start:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #4A142D;
+}
+
+#screen-home #btn-start:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+
+/* ─── PROGRESS BAR CARD ─────────────────────────────────── */
+.home-progress-card {
+  background-color: transparent;
+  background-image: url('../assets/strip-paper-bg.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  border: none;
+  padding: 18px 28px 20px;
+  filter: drop-shadow(3px 4px 0 rgba(74, 20, 45, 0.28));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixelify);
+  font-size: 15px;
+  font-weight: 700;
+  color: #4A142D;
+}
+
+.pixel-progress-bar {
+  width: 100%;
+  height: 16px;
+  background: var(--night);
+  border: 2px solid #4A142D;
+  position: relative;
+  overflow: hidden;
+}
+
+.pixel-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--pistachio);
+  border-right: 2px solid #4A142D;
+  transition: width 0.4s ease;
+}
+
+/* ─── TWO WORLD CARDS (Tappable: Thick Border + Offset Shadow) */
+.game-cartridges-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-label-bar {
+  display: flex;
+  align-items: center;
+}
+
+.section-label-text {
+  font-family: var(--font-pixelify);
+  font-size: 16px;
+  font-weight: 700;
+  color: #4A142D;
+  background-color: transparent;
+  background-image: url('../assets/strip-paper-bg.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  border: none;
+  padding: 10px 24px 12px;
+  filter: drop-shadow(2px 3px 0 rgba(74, 20, 45, 0.25));
+}
+
+.cartridge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.game-cartridge {
+  background-color: transparent;
+  background-image: url('../assets/card-paper-bg.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  color: #4A142D;
+  border: none;
+  box-shadow: none;
+  filter: drop-shadow(4px 5px 0 rgba(74, 20, 45, 0.32));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 26px 24px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  min-height: 268px;
+}
+
+.card-town,
+.card-cake {
+  background-color: transparent;
+  background-image: url('../assets/card-paper-bg.png');
+  transform: none;
+}
+
+.game-cartridge:hover {
+  transform: translateY(-3px);
+  filter: drop-shadow(6px 8px 0 rgba(74, 20, 45, 0.38));
+}
+
+.game-cartridge:active {
+  transform: translate(2px, 2px);
+  filter: drop-shadow(2px 2px 0 rgba(74, 20, 45, 0.32));
+}
+
+.game-cartridge:focus-visible {
+  outline: 3px solid var(--candle);
+  outline-offset: 3px;
+}
+
+.cartridge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px dashed rgba(74, 20, 45, 0.28);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.cartridge-pin {
+  font-family: var(--font-pixelify);
+  font-size: 12px;
+  color: #4A142D;
+  opacity: 0.82;
+}
+
+.completion-stamp {
+  font-family: var(--font-pixelify);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  background: var(--pistachio);
+  color: #214F38;
+  border: 2px solid #7A324D;
+  display: none;
+}
+
+.game-cartridge.completed .completion-stamp {
+  display: inline-block;
+}
+
+/* Pixel Scene Art Box inside each World Card */
+.cartridge-art {
+  height: 92px;
+  background: var(--night);
+  border: 2px solid #4A142D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.cartridge-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.cartridge-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.cartridge-title {
+  font-family: var(--font-pixelify);
+  font-size: 20px;
+  font-weight: 700;
+  color: #4A142D;
+}
+
+.cartridge-tagline {
+  font-family: var(--font-nunito);
+  font-size: 15px;
+  font-weight: 700;
+  color: #5C283B;
+  opacity: 0.95;
+  line-height: 1.4;
+}
+
+.cartridge-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.meta-pill {
+  font-family: var(--font-pixelify);
+  font-size: 12px;
+  background: var(--night);
+  color: #6D2944;
+  border: 1px solid rgba(109, 41, 68, 0.35);
+  padding: 2px 8px;
+}
+
+.cartridge-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+#screen-home .btn-play-cartridge {
+  width: 100%;
+  min-height: 44px;
+  background: var(--candle);
+  color: #6D2944;
+  font-family: var(--font-pixelify);
+  font-size: 16px;
+  font-weight: 700;
+  border: 3px solid #7A324D;
+  box-shadow: 3px 3px 0 #7A324D;
+}
+
+#screen-home .btn-play-cartridge:hover {
+  background: #FFD470;
+}
+
+#screen-home .btn-play-cartridge:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+}
+
+/* ─── FINALE UNLOCK CARD ────────────────────────────────── */
+.home-finale-unlock {
+  background: var(--panel);
+  border: 2px solid var(--pistachio);
+  padding: 20px;
+  text-align: center;
+}
+
+.unlock-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.unlock-inner h3 {
+  font-family: var(--font-pixelify);
+  font-size: 20px;
+  color: #214F38;
+}
+
+.unlock-inner p {
+  font-family: var(--font-nunito);
+  font-size: 15px;
+  color: #6D2944;
+}
+
+#screen-home #btn-finale {
+  min-height: 44px;
+  background: var(--candle);
+  color: #6D2944;
+  font-family: var(--font-pixelify);
+  font-size: 16px;
+  border: 3px solid #7A324D;
+  box-shadow: 4px 4px 0 #7A324D;
+}
+
+/* ─── RESPONSIVE (Mobile) ───────────────────────────────── */
+@media (max-width: 760px) {
+  .cartridge-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-container {
+    padding: 12px 12px 28px;
+    gap: 12px;
+  }
+
+  .home-hero-card {
+    padding: 18px 14px 18px;
+  }
+
+  .hero-flower {
+    width: 74px;
+    top: auto;
+    bottom: 14px;
+    transform: none;
+  }
+
+  .hero-flower-left {
+    left: 10px;
+    transform: rotate(-8deg);
+  }
+
+  .hero-flower-right {
+    right: 10px;
+    transform: rotate(8deg);
+  }
+
+  .cake-illustration {
+    transform: scale(1.24);
+  }
+
+  .home-letter-card {
+    padding: 12px 14px;
+  }
+
+  .hero-subtext {
+    font-size: 14.5px;
+  }
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Niharika's 20th Birthday</title>
+  <meta name="description" content="A handmade pixel-art birthday gift with games, memories, and love!">
+  <meta name="theme-color" content="#FFB6C9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Google Fonts: Pixelify Sans & Nunito (for Home & Cake Studio) + existing fonts for other screens -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/game1.css">
+  <link rel="stylesheet" href="css/game2.css">
+
+  <!-- Favicon (Pixel Cake) -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%233B2A38' d='M5 1h2v3H5zM9 1h2v3H9zM3 4h10v2H3zM2 6h12v4H2zM1 10h14v5H1zM3 15h10v1H3z'/></svg>">
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- MAIN APP SHELL                                          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="app-shell">
+
+    <!-- ─── PERSISTENT TOP BAR (In Normal Flow Everywhere) ─── -->
+    <header id="app-topbar" class="app-topbar">
+      <div class="topbar-left">
+        <button id="topbar-back-btn" class="topbar-btn" title="Go Back" aria-label="Back">
+          <!-- Filled by app.js with back arrow icon -->
+        </button>
+        <button id="topbar-menu-btn" class="topbar-btn" title="Back to Menu" aria-label="Menu">
+          <!-- Filled by app.js with pixel icon + Menu -->
+        </button>
+        <button id="topbar-reset-all-btn" class="topbar-btn" title="Reset All Progress" aria-label="Reset All">
+          <!-- Filled by app.js -->
+        </button>
+      </div>
+
+      <div class="topbar-center">
+        <h1 id="topbar-title" class="topbar-title">Niharika's 20th</h1>
+      </div>
+
+      <div class="topbar-right">
+        <button id="topbar-restart-btn" class="topbar-btn" title="Restart Game" aria-label="Restart">
+          <!-- Filled by app.js with circular arrow icon -->
+        </button>
+        <button id="topbar-mute-btn" class="topbar-btn" title="Toggle Sound" aria-label="Sound">
+          <!-- Filled by app.js with speaker icon -->
+        </button>
+      </div>
+    </header>
+
+    <!-- ─── SILLY CATS SIDE DECORATION (Home & Cake Studio) ── -->
+    <div class="silly-cats-gutter" aria-hidden="true">
+      <div class="silly-cats-side silly-cats-left"></div>
+      <div class="silly-cats-side silly-cats-right"></div>
+    </div>
+
+    <!-- ═════════════════════════════════════════════════════ -->
+    <!-- SCREEN 1: HOME (Handmade Composition)                 -->
+    <!-- ═════════════════════════════════════════════════════ -->
+    <section id="screen-home" class="screen active">
+      <div class="home-container">
+
+        <!-- Illustrated Scene / Hero Section -->
+        <div class="home-hero-card">
+          <img src="assets/hero-flower-left.png"  alt="" class="hero-flower hero-flower-left"  aria-hidden="true">
+          <img src="assets/hero-flower-right.png" alt="" class="hero-flower hero-flower-right" aria-hidden="true">
+          <div class="hero-content">
+            <div class="hero-text-block">
+              <div id="home-title" class="hero-heading-img-wrap">
+                <img src="assets/hero-happy-bday.png" alt="Happy Birthday" class="hero-bday-img">
+              </div>
+
+              <!-- Uploaded Strawberry Cake Image below Happy Birthday -->
+              <div class="hero-cake-art" title="Happy 20th Birthday!">
+                <img src="assets/hero-cake.png" alt="Birthday Cake" class="hero-cake-img">
+              </div>
+
+              <div class="hero-actions">
+                <button id="btn-start" class="pixel-btn">
+                  Start Adventure
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Tracker Bar -->
+        <div class="home-progress-card">
+          <div class="progress-info">
+            <span class="progress-title-text">Adventures Completed</span>
+            <span id="progress-text" class="progress-count-text">0 / 1 Complete</span>
+          </div>
+          <div class="pixel-progress-bar">
+            <div id="progress-fill" class="pixel-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Styled Game Cartridges / Storefronts -->
+        <div class="game-cartridges-section">
+          <div class="section-label-bar">
+            <span class="section-label-text">Select a World to Play:</span>
+          </div>
+
+          <div class="cartridge-grid">
+            <!-- Cartridge 1: Cozy Town -->
+            <article class="game-cartridge card-town" data-game="game1" tabindex="0">
+              <div class="cartridge-header">
+                <span class="cartridge-pin">CARTRIDGE 01</span>
+              </div>
+              <div class="cartridge-art art-town">
+                <span class="cartridge-icon" id="icon-cartridge-town"></span>
+              </div>
+              <div class="cartridge-body">
+                <h3 class="cartridge-title">Cozy Town</h3>
+                <p class="cartridge-tagline">Explore our town & visit the spots</p>
+                <div class="cartridge-meta">
+                  <span class="meta-pill">3D Adventure</span>
+                  <span class="meta-pill">5 Locations</span>
+                </div>
+              </div>
+              <div class="cartridge-footer">
+                <button type="button" class="pixel-btn small btn-play-cartridge">Play World →</button>
+              </div>
+            </article>
+
+            <!-- Cartridge 2: Cake Party -->
+            <article class="game-cartridge card-cake" data-game="game2" tabindex="0">
+              <div class="cartridge-header">
+                <span class="cartridge-pin">CARTRIDGE 02</span>
+                <span class="completion-stamp stamp-cake">COMPLETE</span>
+              </div>
+              <div class="cartridge-art art-cake">
+                <span class="cartridge-icon" id="icon-cartridge-cake"></span>
+              </div>
+              <div class="cartridge-body">
+                <h3 class="cartridge-title">Cake Party</h3>
+                <p class="cartridge-tagline">Bake a cake & tap the rhythm track</p>
+                <div class="cartridge-meta">
+                  <span class="meta-pill">Cake Studio</span>
+                  <span class="meta-pill">4-Lane Rhythm</span>
+                </div>
+              </div>
+              <div class="cartridge-footer">
+                <button class="pixel-btn small btn-play-cartridge">Play World →</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Finale Surprise Card (Appears when Cake Party is complete) -->
+        <div id="home-finale-unlock-card" class="home-finale-unlock" style="display: none;">
+          <div class="unlock-inner">
+            <span class="unlock-star"></span>
+            <h3>Adventure Complete!</h3>
+            <p>Every secret has been unlocked. Ready for your special birthday letter?</p>
+            <button id="btn-finale" class="pixel-btn accent">
+              Open Birthday Surprise!
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════ -->
+    <!-- SCREEN 2: GAME 1 — COZY TOWN                          -->
+    <!-- ═════════════════════════════════════════════════════ -->
+    <section id="screen-game1" class="screen">
+      <div class="town-game-wrapper">
+        <!-- Floating HUD Pill Info Bar -->
+        <div class="town-info-bar">
+          <div id="game1-location-badge" class="town-badge location-badge">
+            Cozy Town Square
+          </div>
+          <div id="game1-hearts-badge" class="town-badge hearts-badge">
+            Hearts: 0 / 4
+          </div>
+          <button id="btn-town-cam" class="pixel-btn small town-cam-btn" title="Change 3D Camera Angle">
+            🎥 View
+          </button>
+        </div>
+
+        <!-- Game Canvas Viewport -->
+        <div id="game1-canvas-container" class="town-canvas-container">
+          <canvas id="game1-canvas"></canvas>
+
+          <!-- Roblox Shift-Lock Reticle & Controls Hint -->
+          <div id="roblox-shiftlock-reticle" class="roblox-reticle"></div>
+          <div id="roblox-controls-hint" class="roblox-controls-hint">
+            <span>[Shift] Cursor Mode</span> • <span>[Scroll] Zoom</span> • <span>[WASD] Move</span>
+          </div>
+
+          <!-- Proximity Prompt with Name Tag & Typewriter -->
+          <div id="game1-interact-prompt" class="town-interact-prompt">
+            <span id="prompt-tag" class="prompt-tag">NOTICE</span>
+            <span id="prompt-text" class="prompt-text">Press E / Tap</span>
+          </div>
+
+          <!-- Tap Ripple Marker -->
+          <div id="game1-tap-indicator" class="tap-indicator"></div>
+        </div>
+
+        <!-- On-Screen Virtual Touch Controls (Shown only on touch devices) -->
+        <div id="game1-touch-controls" class="town-touch-controls">
+          <div class="virtual-dpad">
+            <button class="dpad-btn dpad-up" data-dir="up">▲</button>
+            <div class="dpad-row">
+              <button class="dpad-btn dpad-left" data-dir="left">◀</button>
+              <div class="dpad-center">●</div>
+              <button class="dpad-btn dpad-right" data-dir="right">▶</button>
+            </div>
+            <button class="dpad-btn dpad-down" data-dir="down">▼</button>
+          </div>
+
+          <div class="virtual-actions">
+            <button id="game1-action-btn" class="virtual-action-btn" aria-label="Action">
+              ACTION
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════ -->
+    <!-- SCREEN 3: GAME 2 — CAKE PARTY                         -->
+    <!-- ═════════════════════════════════════════════════════ -->
+    <section id="screen-game2" class="screen">
+      <div id="game2-content" class="game2-container">
+        <!-- Populated dynamically by game2.js (Builder & Rhythm) -->
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════ -->
+    <!-- SCREEN 4: FINALE CELEBRATION                          -->
+    <!-- ═════════════════════════════════════════════════════ -->
+    <section id="screen-finale" class="screen">
+      <div class="finale-wrapper">
+        <div id="finale-confetti-container" class="finale-confetti"></div>
+
+        <div class="finale-card">
+          <div class="finale-badge">HAPPY 20TH BIRTHDAY</div>
+          <h2 id="finale-name" class="finale-title">Happy 20th Birthday, Niharika!</h2>
+
+          <div id="finale-photo" class="finale-photo-box"></div>
+
+          <div class="finale-footer">
+            <button class="pixel-btn secondary" onclick="App.goHome()">
+              Back to Adventures
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ═══ SCRIPTS (Modular & Clean) ═══ -->
+  <script src="config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/three.min.js"></script>
+  <script src="js/game1.js"></script>
+  <script src="js/game2.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>

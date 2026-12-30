@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>A Card For You — Niharika's 20th Birthday</title>
+  <meta name="description" content="A handmade 3D flipping birthday card for Niharika's 20th birthday!">
+  <meta name="theme-color" content="#FBF4EC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/card.css">
+
+  <!-- Favicon (Pixel Cake) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%233B2A38' d='M5 1h2v3H5zM9 1h2v3H9zM3 4h10v2H3zM2 6h12v4H2zM1 10h14v5H1zM3 15h10v1H3z'/></svg>">
+</head>
+<body>
+
+  <!-- Main App Shell with Persistent Top Bar -->
+  <div id="app-shell">
+
+    <header id="app-topbar" class="app-topbar">
+      <div class="topbar-left">
+        <a href="index.html#home" id="topbar-menu-btn" class="topbar-btn" title="Back to Home" aria-label="Menu" style="text-decoration:none;">
+          <svg class="pixel-icon" width="14" height="14" viewBox="0 0 16 16"><path fill="#3B2A38" d="M8 1L1 7v8h5v-5h4v5h5V7L8 1z"/></svg>
+          <span class="topbar-btn-text">Menu</span>
+        </a>
+      </div>
+
+      <div class="topbar-center">
+        <h1 id="topbar-title" class="topbar-title">A Card For You</h1>
+      </div>
+
+      <div class="topbar-right">
+        <button id="topbar-mute-btn" class="topbar-btn" title="Toggle Sound" aria-label="Sound">
+          <svg class="pixel-icon" width="16" height="16" viewBox="0 0 16 16"><path fill="#3B2A38" d="M2 5h3v6H2zM5 3h2v10H5zM7 1h2v14H7zM11 4h1v2h-1zM11 10h1v2h-1zM13 2h1v3h-1zM13 11h1v3h-1zM14 6h1v4h-1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Card Screen -->
+    <main class="screen active" style="display:flex; flex-direction:column; height: calc(100dvh - var(--topbar-height));">
+      <div id="card-content" class="card-screen-wrapper">
+        <!-- Injected dynamically by card.js -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/card.js"></script>
+  <script>
+    // Minimal app adapter for standalone card.html
+    window.App = {
+      currentScreen: "card",
+      goHome() {
+        window.location.href = "index.html#home";
+      },
+      startGame(id) {
+        window.location.href = `index.html#${id}`;
+      }
+    };
+
+    function startCardPage() {
+      Utils.applyColors();
+      Utils.loadMuteState();
+
+      const muteBtn = document.getElementById("topbar-mute-btn");
+      if (muteBtn) {
+        muteBtn.onclick = () => {
+          Utils.toggleMute();
+          muteBtn.innerHTML = Utils._muted
+            ? Utils.getIcon("speakerMute", 16)
+            : Utils.getIcon("speaker", 16);
+        };
+      }
+
+      Card.init();
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", startCardPage);
+    } else {
+      startCardPage();
+    }
+  </script>
+
+</body>
+</html>

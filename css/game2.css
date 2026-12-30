@@ -1,0 +1,571 @@
+/* ============================================================
+   🎂 GAME2.CSS — Cake Party (2-Column Studio & 4-Lane Rhythm)
+   ============================================================ */
+
+.game2-container {
+  width: 100%;
+  height: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* ─── 2-COLUMN STUDIO LAYOUT (Desktop) ──────────────────── */
+/* ─── SCOPED NIGHT BIRTHDAY THEME FOR CAKE DECORATING ONLY ── */
+#screen-game2.cake-decorating-active {
+  background-color: #FFF6E9;
+  background-image: url('../assets/bg-gingham.jpg');
+  background-repeat: repeat;
+  background-size: 360px auto;
+  color: var(--paper);
+}
+
+#screen-game2.cake-decorating-active .game2-container {
+  max-width: 1120px;
+  padding: 18px 20px 28px;
+}
+
+.cake-studio-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 22px;
+  height: 100%;
+  min-height: 540px;
+}
+
+/* Controls Column (Left) — non-tappable panel: thin border, no offset shadow */
+#screen-game2.cake-decorating-active .cake-controls-panel {
+  background: var(--panel);
+  color: #6D2944;
+  border: 2px solid #7A324D;
+  box-shadow: none;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+#screen-game2.cake-decorating-active .panel-title {
+  font-family: var(--font-pixelify);
+  font-size: 20px;
+  font-weight: 700;
+  color: #6D2944;
+  border-bottom: 2px dashed rgba(109, 41, 68, 0.3);
+  padding-bottom: 10px;
+}
+
+.builder-step-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#screen-game2.cake-decorating-active .step-label {
+  font-family: var(--font-pixelify);
+  font-size: 13px;
+  font-weight: 700;
+  color: #7A324D;
+  letter-spacing: 0.5px;
+}
+
+.builder-swatches-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Tappable Swatches: thick border + hard offset shadow, >= 44px */
+#screen-game2.cake-decorating-active .swatch-btn {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--night);
+  border: 3px solid #7A324D;
+  box-shadow: 3px 3px 0 #7A324D;
+  color: #6D2944;
+  font-family: var(--font-nunito);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.1s ease;
+}
+
+#screen-game2.cake-decorating-active .swatch-btn:hover {
+  background: #FFC4D6;
+}
+
+#screen-game2.cake-decorating-active .swatch-btn.selected {
+  background: var(--raspberry);
+  color: #FFFFFF;
+  border: 3px solid #7A324D;
+  box-shadow: 3px 3px 0 #7A324D;
+}
+
+#screen-game2.cake-decorating-active .swatch-btn:focus-visible {
+  outline: 3px solid var(--candle);
+  outline-offset: 2px;
+}
+
+.swatch-dot {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #4A142D;
+  border-radius: 2px;
+  flex: 0 0 auto;
+}
+
+#screen-game2.cake-decorating-active .message-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-family: var(--font-nunito);
+  font-size: 15px;
+  font-weight: 700;
+  border: 3px solid #7A324D;
+  background: var(--night);
+  color: #6D2944;
+  box-sizing: border-box;
+}
+
+#screen-game2.cake-decorating-active .message-input::placeholder {
+  color: rgba(109, 41, 68, 0.55);
+}
+
+#screen-game2.cake-decorating-active .message-input:focus {
+  outline: 3px solid var(--candle);
+  outline-offset: 2px;
+  background: #FFE8EF;
+}
+
+/* Actions Row */
+.builder-actions-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+#screen-game2.cake-decorating-active .builder-actions-row .pixel-btn {
+  min-height: 44px;
+  font-family: var(--font-pixelify);
+  font-size: 15px;
+  font-weight: 700;
+  border: 3px solid #7A324D;
+  box-shadow: 4px 4px 0 #7A324D;
+  background: var(--panel);
+  color: #6D2944;
+}
+
+#screen-game2.cake-decorating-active #btn-cake-light {
+  background: var(--candle);
+  color: #6D2944;
+}
+
+#screen-game2.cake-decorating-active #btn-cake-start-rhythm:not(:disabled) {
+  background: var(--pistachio);
+  color: #214F38;
+}
+
+#screen-game2.cake-decorating-active #btn-cake-start-rhythm:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+#screen-game2.cake-decorating-active .builder-actions-row .pixel-btn:focus-visible {
+  outline: 3px solid var(--candle);
+  outline-offset: 2px;
+}
+
+/* Live Preview Column (Right) — non-tappable panel */
+#screen-game2.cake-decorating-active .cake-preview-panel {
+  background: var(--panel);
+  border: 2px solid #7A324D;
+  box-shadow: none;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+}
+
+#screen-game2.cake-decorating-active .preview-canvas-box {
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1.08;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  border: 2px solid #7A324D;
+}
+
+#screen-game2.cake-decorating-active .preview-canvas-box.candles-lit {
+  box-shadow: 0 0 32px 6px rgba(255, 200, 87, 0.24);
+}
+
+#screen-game2.cake-decorating-active .candles-lit-status {
+  font-family: var(--font-pixelify);
+  font-size: 14px;
+  font-weight: 700;
+  color: #214F38;
+  background: var(--pistachio);
+  border: 2px solid #7A324D;
+  box-shadow: none;
+  padding: 5px 12px;
+}
+
+/* ─── CAT CAKE-EATING ANIMATION (Behind Cake) ───────────── */
+.cake-cat-actor {
+  position: absolute;
+  left: 50%;
+  bottom: 138px;
+  width: 220px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) translateY(110px) scale(0.75);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cake-cat-actor.entered {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0px) scale(1);
+}
+
+.cake-cat-actor.chomping {
+  transform: translateX(-50%) translateY(20px) scale(1.07);
+}
+
+.cake-cat-img {
+  width: 210px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(59, 42, 56, 0.25));
+}
+
+.cake-cat-bubble {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--c-plum);
+  background: var(--c-cream);
+  border: 2px solid var(--c-plum);
+  padding: 5px 8px;
+  box-shadow: 2px 2px 0 var(--c-plum);
+  margin-bottom: 4px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.cake-cat-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cake-cat-crumbs {
+  position: absolute;
+  left: 50%;
+  bottom: 165px;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ─── UPRIGHT CAT CANDLE-LIGHTING ANIMATION ─────────────── */
+.cake-upright-actor {
+  position: absolute;
+  left: -130px;
+  bottom: 170px;
+  width: 96px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: left 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cake-upright-actor.active {
+  opacity: 1;
+}
+
+.cake-upright-actor.lighting {
+  transform: translateY(-6px) rotate(6deg);
+}
+
+.cake-upright-img {
+  width: 92px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 6px rgba(59, 42, 56, 0.25));
+}
+
+.cake-upright-flame {
+  position: absolute;
+  right: 2px;
+  top: 38px;
+  font-size: 18px;
+  filter: drop-shadow(0 0 6px #FFE066);
+  animation: uprightSpark 0.35s infinite alternate;
+}
+
+@keyframes uprightSpark {
+  from { transform: scale(0.95) rotate(-6deg); }
+  to   { transform: scale(1.15) rotate(6deg); }
+}
+
+.cat-crumb {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--c-plum);
+  animation: catCrumbPop 0.65s ease-out forwards;
+}
+
+@keyframes catCrumbPop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.5);
+  }
+}
+
+#cake-preview-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  position: relative;
+  z-index: 2;
+}
+
+.candles-lit-status {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--c-accent);
+  background: var(--c-butter);
+  border: 1px solid var(--c-plum);
+  padding: 4px 10px;
+  box-shadow: 2px 2px 0 var(--c-plum);
+}
+
+/* ─── 4-LANE RHYTHM GAME SCREEN ─────────────────────────── */
+.rhythm-game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  position: relative;
+  background: var(--c-bg-card);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.rhythm-header-hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 2px dashed var(--c-plum);
+  background: var(--c-cream);
+}
+
+.rhythm-score,
+.rhythm-combo {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+}
+
+.rhythm-pause-btn {
+  min-height: 32px !important;
+  padding: 4px 10px !important;
+  font-size: 9px !important;
+}
+
+/* Canvas Area */
+.rhythm-canvas-box {
+  flex: 1 1 auto;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#rhythm-canvas {
+  width: 100%;
+  height: 100%;
+  max-height: 480px;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Judgment Popups */
+.rhythm-feedback-banner {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  color: var(--c-accent);
+  text-shadow: 2px 2px 0 var(--c-plum);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s ease, transform 0.15s ease;
+}
+
+.rhythm-feedback-banner.show {
+  opacity: 1;
+  transform: translate(-50%, -60%) scale(1.1);
+}
+
+/* Tap Lanes for Mobile (Tap anywhere in lane!) */
+.rhythm-mobile-tap-lanes {
+  width: 100%;
+  height: 72px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tap-lane-btn {
+  background: var(--c-cream);
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel-sm);
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--c-plum);
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.tap-lane-btn:active,
+.tap-lane-btn.active {
+  background: var(--c-soft-pink);
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Countdown Overlay */
+.rhythm-countdown-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(59, 42, 56, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.countdown-number {
+  font-family: var(--font-pixel);
+  font-size: 48px;
+  color: var(--c-butter);
+  text-shadow: 4px 4px 0 var(--c-plum);
+  animation: countdownPop 0.8s ease-out infinite;
+}
+
+@keyframes countdownPop {
+  0% { transform: scale(0.6); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Results Screen */
+.rhythm-results-card {
+  max-width: 480px;
+  margin: 20px auto;
+  background: var(--c-bg-card);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+.results-stats-row {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  background: var(--c-cream);
+  border: var(--border-pixel);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+}
+
+.results-stars {
+  font-size: 24px;
+  color: var(--c-accent);
+}
+
+.results-reward-box {
+  background: #FFFDF8;
+  border: var(--border-pixel);
+  padding: 16px;
+  text-align: left;
+  white-space: pre-line;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ─── MOBILE STACKING (Below 820px: Cake Above Controls) ─── */
+@media (max-width: 820px) {
+  .cake-studio-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+  }
+
+  .cake-preview-panel {
+    order: 1;
+    padding: 12px;
+  }
+
+  #screen-game2.cake-decorating-active .preview-canvas-box,
+  .preview-canvas-box {
+    max-width: 360px;
+  }
+
+  .cake-controls-panel {
+    order: 2;
+  }
+}

@@ -1,0 +1,613 @@
+/* ============================================================
+   🏘️ GAME1.CSS — Cozy Town (Full-Screen Camera & Pixel RPG)
+   ============================================================ */
+
+.town-game-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--c-sage);
+}
+
+/* ─── FLOATING INFO PILL BAR ────────────────────────────── */
+.town-info-bar {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.town-badge {
+  pointer-events: auto;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--c-plum);
+  background: var(--c-cream);
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel-sm);
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+.location-badge {
+  background: var(--c-bg-card);
+}
+
+.hearts-badge {
+  background: var(--c-soft-pink);
+}
+
+.town-guide-btn,
+.town-cam-btn {
+  pointer-events: auto;
+  min-height: 34px !important;
+  padding: 4px 10px !important;
+  font-size: 9px !important;
+}
+
+.town-cam-btn {
+  background: var(--c-butter);
+}
+
+@media (max-width: 500px) {
+  .town-info-bar {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    gap: 4px;
+  }
+  .town-badge {
+    font-size: 8px;
+    padding: 4px 8px;
+  }
+  .location-badge {
+    display: none;
+  }
+  .town-guide-btn,
+  .town-cam-btn {
+    min-height: 28px !important;
+    padding: 3px 8px !important;
+    font-size: 8px !important;
+  }
+}
+
+/* ─── FULL VIEWPORT CANVAS ──────────────────────────────── */
+.town-canvas-container {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #7FB07F;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#game1-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* ─── ROBLOX STYLE SHIFT-LOCK RETICLE & CONTROLS ─────────── */
+.roblox-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.6), inset 0 0 2px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  z-index: 55;
+  display: none;
+}
+
+.roblox-reticle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
+.roblox-reticle.active {
+  display: block;
+}
+
+.roblox-controls-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  background: rgba(255, 248, 240, 0.9);
+  border: 1px solid var(--c-plum);
+  box-shadow: 2px 2px 0 var(--c-plum);
+  padding: 5px 10px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--c-plum);
+  pointer-events: none;
+  z-index: 55;
+  transition: opacity 0.25s ease;
+  user-select: none;
+}
+
+.town-canvas-container.pointer-locked,
+.town-canvas-container.pointer-locked #game1-canvas {
+  cursor: none !important;
+}
+
+@media (max-width: 600px) {
+  .roblox-controls-hint {
+    display: none;
+  }
+}
+
+/* ─── PROXIMITY INTERACTION PROMPT ──────────────────────── */
+.town-interact-prompt {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--c-bg-card);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 60;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.town-interact-prompt.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.prompt-tag {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  background: var(--c-butter);
+  border: 1px solid var(--c-plum);
+  padding: 3px 6px;
+  color: var(--c-plum);
+}
+
+.prompt-text {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--c-plum);
+}
+
+/* ─── TAP RIPPLE INDICATOR ──────────────────────────────── */
+.tap-indicator {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--c-dusty-rose);
+  background: rgba(222, 137, 155, 0.3);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 45;
+}
+
+.tap-indicator.active {
+  animation: tapPulse 0.4s ease-out forwards;
+}
+
+@keyframes tapPulse {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+
+/* ─── TYPEWRITER DIALOGUE BOX ───────────────────────────── */
+.town-dialogue-overlay {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  max-width: 680px;
+  margin: 0 auto;
+  z-index: 90;
+  background: var(--c-bg-card);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: dialogueSlideUp 0.15s ease-out;
+  cursor: pointer;
+}
+
+@keyframes dialogueSlideUp {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.dialogue-speaker-tag {
+  align-self: flex-start;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  background: var(--c-butter);
+  border: var(--border-pixel-sm);
+  padding: 4px 8px;
+}
+
+.dialogue-text-body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--c-plum);
+  line-height: 1.5;
+  min-height: 48px;
+}
+
+.dialogue-continue-hint {
+  align-self: flex-end;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--c-dusty-rose);
+  animation: continueBlink 0.7s infinite alternate;
+}
+
+@keyframes continueBlink {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* ─── TOUCH CONTROLS (Only visible on touch devices) ────── */
+.town-touch-controls {
+  display: none;
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 70;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .town-touch-controls {
+    display: flex;
+  }
+  .town-interact-prompt {
+    bottom: 140px;
+  }
+}
+
+.virtual-dpad {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dpad-row {
+  display: flex;
+  align-items: center;
+}
+
+.dpad-btn {
+  width: 50px;
+  height: 50px;
+  background: var(--c-cream);
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel-sm);
+  color: var(--c-plum);
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dpad-btn:active,
+.dpad-btn.active {
+  transform: translate(2px, 2px);
+  background: var(--c-butter);
+  box-shadow: none;
+}
+
+.dpad-center {
+  width: 44px;
+  height: 44px;
+  background: rgba(59, 42, 56, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: var(--c-plum);
+}
+
+.virtual-actions {
+  pointer-events: auto;
+}
+
+.virtual-action-btn {
+  min-width: 68px;
+  min-height: 68px;
+  border-radius: 50%;
+  background: var(--c-soft-pink);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  color: var(--c-plum);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.virtual-action-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+  background: var(--c-butter);
+}
+
+/* ─── BUILDING INTERIOR MODAL CONTENT ───────────────────── */
+.building-interior-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* ─── PROXIMITY PHOTO PREVIEW & PET MODAL ───────────────── */
+.town-proximity-photo {
+  position: absolute;
+  left: 16px;
+  bottom: 70px;
+  background: var(--c-cream);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.town-proximity-photo.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.town-proximity-photo img {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border: 2px solid var(--c-plum);
+  display: block;
+}
+
+.town-proximity-photo span {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--c-plum);
+}
+
+.pet-modal-photo {
+  width: 240px;
+  max-width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.pet-modal-msg {
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* ─── 3D HELLO KITTY GIFT SHOP ROOM ─────────────────────── */
+.giftshop-3d-box {
+  position: relative;
+  width: 100%;
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  background: #FFE4EE;
+  overflow: hidden;
+}
+
+.giftshop-3d-canvas {
+  width: 100%;
+  height: 270px;
+  display: block;
+  cursor: grab;
+}
+
+.giftshop-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.giftshop-3d-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 248, 251, 0.9);
+  border: 2px solid var(--c-plum);
+  padding: 3px 10px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--c-plum);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.giftshop-exit-btn {
+  position: absolute;
+  top: 56px;
+  right: 14px;
+  z-index: 30;
+  background: #FFB5C5 !important;
+}
+
+.giftshop-hold-btn {
+  position: absolute;
+  bottom: 66px;
+  right: 14px;
+  z-index: 30;
+  background: #FCE38A !important;
+}
+
+/* Full-screen Roblox room mode (clean HUD, unobtrusive Exit & Press E prompt) */
+.town-game-wrapper.giftshop-room-mode .town-controls-hint,
+.town-game-wrapper.giftshop-room-mode #btn-town-cam {
+  display: none !important;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.gallery-card {
+  border: var(--border-pixel);
+  background: var(--c-cream);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gallery-caption {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--c-plum);
+}
+
+.love-letter-envelope-pixel {
+  background: var(--c-butter);
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.love-letter-envelope-pixel:hover {
+  transform: translateY(-2px);
+}
+
+.letter-wax-seal {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--c-accent);
+  margin-bottom: 8px;
+}
+
+.love-letter-paper {
+  background: #FFFDF8;
+  border: var(--border-pixel);
+  box-shadow: var(--shadow-pixel-sm);
+  padding: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.arcade-canvas-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.arcade-canvas-el {
+  border: var(--border-pixel-thick);
+  box-shadow: var(--shadow-pixel);
+  background: var(--c-plum);
+  display: block;
+}
+
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-option-btn {
+  text-align: left;
+  justify-content: flex-start;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  background: var(--c-cream);
+}
+
+.quiz-option-btn.correct {
+  background: var(--c-sage) !important;
+  color: var(--c-plum);
+}
+
+.quiz-option-btn.wrong {
+  background: var(--c-dusty-rose) !important;
+  color: var(--c-white);
+}
+
+.coupon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.coupon-ticket {
+  border: 2px dashed var(--c-plum);
+  background: var(--c-cream);
+  padding: 14px;
+  position: relative;
+}
+
+.coupon-ticket h4 {
+  font-size: 10px;
+  margin-bottom: 6px;
+  color: var(--c-accent);
+}
+
+.coupon-ticket p {
+  font-size: 14px;
+}
